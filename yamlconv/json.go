@@ -1,6 +1,7 @@
 package yamlconv
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"strconv"
@@ -115,7 +116,8 @@ func encodeScalar(buf []byte, node *yaml.Node) ([]byte, error) {
 				}
 			}
 		}
-		if addDotZero {
+		// Only restore the fractional part when json.Marshal emitted an integer literal.
+		if addDotZero && !bytes.ContainsAny(valBuf, ".eE") {
 			valBuf = append(valBuf, ".0"...)
 		}
 		return append(buf, valBuf...), nil
