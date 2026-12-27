@@ -101,6 +101,14 @@ key3: 0
 `, outJSON: `{"key1":0,"key2":0,"key3":0}`,
 		},
 		{
+			Name: "floats at the exponent notation threshold",
+			inYAML: `---
+- 100000000000000000000.0
+- 1000000000000000000000.0
+- -1250000000000000000000.00
+`, outJSON: `[100000000000000000000.0,1e+21,-1.25e+21]`,
+		},
+		{
 			Name: "some zeros",
 			inYAML: `---
 - 0
